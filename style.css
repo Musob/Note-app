@@ -1,0 +1,297 @@
+/* =============== GLOBAL =============== */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "Inter", system-ui, sans-serif;
+	transition: all 0.25s ease-in-out;
+}
+
+body {
+	background: #0d1a2a; /* to'q ko'k / jiddiy */
+	color: #e6edf3;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	transition: background 0.3s, color 0.3s;
+}
+
+/* =============== HEADER =============== */
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 20px 30px;
+	background: #11263b; /* to'q ko'k header */
+	box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	border-radius: 0 0 12px 12px;
+}
+
+header h1 {
+	font-size: 32px;
+	font-weight: 700;
+	user-select: none;
+	color: #f0f6fc;
+}
+
+.add-note-btn, .theme-toggle-btn {
+	padding: 10px 18px;
+	border: none;
+	border-radius: 12px;
+	cursor: pointer;
+	font-size: 16px;
+	font-weight: 600;
+	transition: all 0.25s ease-in-out;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.add-note-btn {
+	background: #1f6feb;
+	color: #fff;
+}
+
+.add-note-btn:hover {
+	background: #155bd1;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+
+.theme-toggle-btn {
+	background: #ffbf00;
+	color: #222;
+}
+
+.theme-toggle-btn:hover {
+	background: #e6a900;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+
+/* =============== SEARCH BAR =============== */
+.search-bar {
+	width: 250px;
+	padding: 8px 12px;
+	border-radius: 12px;
+	border: 2px solid #30363d;
+	font-size: 15px;
+	background: #11263b;
+	color: #e6edf3;
+	transition: all 0.25s ease-in-out;
+}
+
+.search-bar:focus {
+	border-color: #1f6feb;
+	box-shadow: 0 0 6px #1f6feb77;
+	outline: none;
+}
+
+/* =============== GRID =============== */
+.notes-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 20px;
+	padding: 30px;
+}
+
+/* =============== NOTE CARD =============== */
+.note-card {
+	position: relative; /* pseudo element uchun kerak */
+	background: #1c2b44;
+	border-radius: 16px; /* ichki radius */
+	padding: 18px 20px;
+	min-height: 180px;
+	display: flex;
+	flex-direction: column;
+	background: var(--note-color, #1c2b44);
+	gap: 10px;
+	box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+	cursor: pointer;
+	transition: all 0.25s ease-in-out;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+/* Layer 2 – pseudo element qo‘shib, ikki qatlam effekt */
+.note-card::before {
+	content: '';
+	position: absolute;
+	top: -5px;
+	left: -5px;
+	right: -5px;
+	bottom: -5px;
+	border-radius: 20px; /* tashqi radius biroz kattaroq */
+	background: linear-gradient(145deg, #1f6feb, #155bd1);
+	z-index: -1;
+	opacity: 0.15; /* engil gradient / subtle */
+	transition: all 0.25s ease-in-out;
+}
+
+/* Hover effekt bilan layer biroz yengil ko‘rsin */
+.note-card:hover::before {
+	opacity: 0.25;
+	transform: scale(1.02);
+}
+
+
+.note-card h3 {
+	font-size: 20px;
+	font-weight: 700;
+	color: #f0f6fc;
+}
+
+.note-card p {
+	font-size: 15px;
+	color: #c9d1d9;
+	line-height: 1.5; /* biroz kengaytirildi */
+	white-space: pre-wrap; /* matn o‘z satrida bo‘lishi */
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	max-height: 150px; /* haddan oshsa scroll chiqarish mumkin */
+	overflow: auto;
+}
+
+/* Empty state */
+.empty-state {
+	text-align: center;
+	grid-column: 1 / -1;
+	margin-top: 80px;
+	color: #c9d1d9;
+}
+
+.empty-state h2 {
+	font-size: 26px;
+	margin-bottom: 10px;
+}
+
+.empty-state p {
+	color: #9bb0c4;
+	margin-bottom: 20px;
+}
+
+/* =============== DIALOG =============== */
+dialog::backdrop {
+	background: rgba(0,0,0,0.6);
+	backdrop-filter: blur(5px);
+}
+
+dialog {
+	border: none;
+	border-radius: 20px;
+	width: 430px;
+	padding: 0;
+}
+
+.dialog-content {
+	background: #11263b;
+	border-radius: 20px;
+	padding: 25px 30px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	color: #e6edf3;
+	transition: all 0.25s ease-in-out;
+}
+
+.dialog-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.dialog-title {
+	font-size: 24px;
+	font-weight: 700;
+}
+
+.close-btn {
+	border: none;
+	background: transparent;
+	font-size: 22px;
+	cursor: pointer;
+	color: #f0f6fc;
+	transition: color 0.2s;
+}
+
+.close-btn:hover {
+	color: #1f6feb;
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.form-label {
+	font-weight: 600;
+	color: #c9d1d9;
+}
+
+.form-input, 
+.form-textarea {
+	width: 100%;
+	padding: 12px 14px;
+	border: 2px solid #30363d;
+	border-radius: 12px;
+	font-size: 16px;
+	background: #1c2b44;
+	color: #e6edf3;
+	transition: all 0.25s ease-in-out;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+	border-color: #1f6feb;
+	box-shadow: 0 0 6px #1f6feb77;
+	outline: none;
+}
+
+.form-textarea {
+	min-height: 120px;
+	resize: vertical;
+}
+
+/* Dialog actions */
+.dialog-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 15px;
+	margin-top: 10px;
+}
+
+.cancel-btn,
+.save-btn {
+	padding: 10px 18px;
+	font-size: 16px;
+	border: none;
+	border-radius: 12px;
+	cursor: pointer;
+	transition: all 0.25s ease-in-out;
+}
+
+.cancel-btn {
+	background: #30363d;
+	color: #e6edf3;
+}
+
+.cancel-btn:hover {
+	background: #3f4f65;
+}
+
+.save-btn {
+	background: #1f6feb;
+	color: #fff;
+}
+
+.save-btn:hover {
+	background: #155bd1;
+}
+
+/* =============== DARK MODE (default jiddiy ranglar bilan) =============== */
+body.dark {
+	background: #0b1521;
+	color: #e6edf3;
+}
